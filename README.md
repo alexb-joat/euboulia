@@ -7,6 +7,8 @@
 
 **A browser extension that suggests the best-value model for the prompt you are typing, on any LLM chat site.** A badge next to the composer names the model, shows the cost (or "included" in your plan) and answers "why?" in one click. Nothing you type leaves the browser.
 
+> **Not maintained since December 2026.** The chat sites now pick the model themselves: Gemini's free tier runs on Auto (9 Oct 2026), ChatGPT switches to higher reasoning automatically again (14 Dec 2026) and Claude Enterprise has an Auto router in beta (14 Dec 2026). The catalog is frozen at 7 Nov 2026, so its suggestions and site selectors may be out of date. The code stays here to read and fork.
+
 [![ci](https://github.com/alexb-joat/euboulia/actions/workflows/ci.yml/badge.svg)](https://github.com/alexb-joat/euboulia/actions/workflows/ci.yml)
 [![codeql](https://github.com/alexb-joat/euboulia/actions/workflows/codeql.yml/badge.svg)](https://github.com/alexb-joat/euboulia/actions/workflows/codeql.yml)
 ![typescript](https://img.shields.io/badge/TypeScript-Manifest%20V3-3178C6)
@@ -115,6 +117,8 @@ src/options     settings page
 ## Known limits
 
 What has not been checked, so you know how far to trust it:
+
+- **No upkeep since December 2026.** The published catalog dates from 2026-11-07 (provider facts from 2026-10-30), and nothing refreshes it. Models released or retired since then are missing or still listed, and site menus changed after the captures below (ChatGPT merged its Chat and Work pickers on 2026-12-14) are not followed.
 
 - **Site selectors.** Claude, ChatGPT and Gemini were captured signed in (Claude 2026-10-13, its model menu again 2026-11-08; ChatGPT 2026-10-14; Gemini 2026-10-13). Grok, Perplexity, Le Chat and OpenRouter were last captured logged out on 2026-10-12 (Le Chat's model menu was not visible logged out; OpenRouter's capture is the composer only). DeepSeek, Copilot and Poe were never captured signed in; their selectors come from the public page. Grok, Perplexity, Le Chat, DeepSeek, Copilot, Poe and OpenRouter are the sites marked experimental ([`src/catalog/services.json`](src/catalog/services.json) `_verified` notes, [CHANGELOG.md](CHANGELOG.md) 0.1.0).
 - **Grok's models.** Grok's picker shows modes, not model names. The mode-to-model mapping in the catalog is a best guess (`services.json`, `grok._comment`).
